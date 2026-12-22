@@ -4,6 +4,10 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from pathlib import Path
+import io
+from google.oauth2 import service_account
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaIoBaseDownload
 
 # ==================================================
 # 1. PAGE CONFIGURATION
@@ -22,14 +26,65 @@ BASE_DIR = Path(__file__).resolve().parent
 # 2. DATA LOADING AND CACHING
 # ==================================================
 
+# ==================================================
+# DATA LOADING — LOCAL AND CLOUD
+# ==================================================
 
-@st.cache_data
+@st.cache_data(show_spinner="Loading Zippto dataset...")
 def load_data():
 
-    orders = pd.read_parquet(
+    local_path = (
         BASE_DIR / "processed/dashboard_orders.parquet"
     )
 
+    # Local execution
+    if local_path.exists():
+
+        orders = pd.read_parquet(local_path)
+
+    # Streamlit Cloud execution
+    else:
+
+        credentials = (
+            service_account.Credentials
+            .from_service_account_info(
+                dict(st.secrets["gcp_service_account"]),
+                scopes=[
+                    "https://www.googleapis.com/auth/drive.readonly"
+                ]
+            )
+        )
+
+        drive_service = build(
+            "drive",
+            "v3",
+            credentials=credentials,
+            cache_discovery=False
+        )
+
+        file_id = st.secrets["drive"]["file_id"]
+
+        request = drive_service.files().get_media(
+            fileId=file_id
+        )
+
+        buffer = io.BytesIO()
+
+        downloader = MediaIoBaseDownload(
+            buffer,
+            request
+        )
+
+        done = False
+
+        while not done:
+            status, done = downloader.next_chunk()
+
+        buffer.seek(0)
+
+        orders = pd.read_parquet(buffer)
+
+    # Normalize datetime columns
     orders["created_at_ist"] = pd.to_datetime(
         orders["created_at_ist"]
     )
@@ -38,6 +93,7 @@ def load_data():
         orders["order_date"]
     )
 
+    # Load aggregated store economics
     store_night = pd.read_csv(
         BASE_DIR / "processed/store_night_economics.csv",
         parse_dates=["order_date"]
