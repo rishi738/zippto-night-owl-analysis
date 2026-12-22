@@ -1,0 +1,2 @@
+metric,control_change,treatment_change,difference,t_statistic,p_value,ci_lower,ci_upper,significant
+order_frequency_decay,0.005310496603195866,-0.04237368470945113,-0.047684181312647,-5.833478529599353,5.46836017148237e-09,-0.06370583809063267,-0.03166252453466133,True

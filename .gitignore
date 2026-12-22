@@ -1,0 +1,40 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Editor settings
+.vscode/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Redundant intermediate datasets
+processed/cleaned_orders.csv
+processed/cleaned_transactions.csv
+processed/orders_with_financials.csv
+processed/experiment/experiment_users.csv
+
+# Raw data pending publication permission
+orders.csv
+customers.csv
+experiment_assignment.csv
+riders.csv
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Redundant Parquet dataset
+processed/orders_with_financials.parquet
+
+# Dashboard dataset pending publication approval
+processed/dashboard_orders.parquet

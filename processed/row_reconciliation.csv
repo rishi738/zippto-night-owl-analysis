@@ -1,0 +1,5 @@
+Stage,Rows,Rows Reduced
+Raw transactions,340249,0
+After duplicate removal,336547,3702
+After test order removal,335647,900
+Delivered analytical dataset,316981,18666

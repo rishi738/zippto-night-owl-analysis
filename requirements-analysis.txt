@@ -1,0 +1,9 @@
+pandas
+numpy
+duckdb
+scipy
+statsmodels
+pyarrow
+jupyter
+matplotlib
+plotly
