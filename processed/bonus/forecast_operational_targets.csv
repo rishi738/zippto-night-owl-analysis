@@ -1,0 +1,11 @@
+metric,value
+Forecast weekly orders,3538.0
+Current weekly fixed cost,257600.0
+Maximum affordable weekly fixed cost,172334.65855826603
+Current fixed cost per store-night,2300.0
+Maximum affordable cost per store-night,1538.7023085559467
+Required fixed cost reduction (%),33.09989962800232
+Current CM before fixed per order,48.70962650035784
+Required CM before fixed per order,72.80949689089881
+Required CM improvement per order,24.09987039054097
+Required CM improvement (%),49.476606827120555

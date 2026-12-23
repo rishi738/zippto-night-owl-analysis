@@ -1,0 +1,4 @@
+model,week_9_forecast
+Naive,3538.0
+Moving Average (3 weeks),3580.6666666666665
+Linear Trend,3435.642857142857
