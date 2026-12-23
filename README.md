@@ -32,7 +32,12 @@ a financially sustainable business strategy.
 | Live Interactive Dashboard | [Launch Dashboard](https://zippto-night-owl-rishi.streamlit.app/) |
 | CFO Decision Memo | [View Memo](Zippto_CFO_Decision_Memo.pdf) |
 | AI Judgment and Validation | [View Documentation](AI_JUDGMENT.md) |
-| Data Analysis and SQL | [View Notebooks](./) |
+| Data Cleaning | [Notebook 01](01_data_cleaning.ipynb) |
+| Unit Economics | [Notebook 02](02_unit_economics.ipynb) |
+| 12 Business Questions & SQL | [Notebook 03](03_business_questions.ipynb) |
+| Experiment Analysis | [Notebook 04](04_experiment_analysis.ipynb) |
+| Bonus Analysis & Forecasting | [Notebook 05](05_bonus_analysis.ipynb) |
+
 
 ### Study Scope
 
