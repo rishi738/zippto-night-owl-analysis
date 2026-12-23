@@ -24,6 +24,16 @@ This project evaluates operational performance, unit economics,
 customer behavior and experimental outcomes to recommend
 a financially sustainable business strategy.
 
+## Submission Deliverables
+
+| Deliverable | Link |
+|---|---|
+| Final Project Report | [View Report](Zippto_Night_Owl_Final_Report.pdf) |
+| Live Interactive Dashboard | [Launch Dashboard](https://zippto-night-owl-rishi.streamlit.app/) |
+| CFO Decision Memo | [View Memo](Zippto_CFO_Decision_Memo.pdf) |
+| AI Judgment and Validation | [View Documentation](AI_JUDGMENT.md) |
+| Data Analysis and SQL | [View Notebooks](./) |
+
 ### Study Scope
 
 | Parameter | Details |
