@@ -2103,3 +2103,220 @@ st.caption(
     "Business Analytics Case Study | "
     "16 Weeks of Operational Data"
 )
+
+# =====================================================
+# BONUS 3 — ASK THE DATA
+# =====================================================
+
+from ask_data import ask_question, SAMPLE_QUESTIONS
+
+
+st.divider()
+
+st.header("Ask the Data")
+
+st.markdown(
+    """
+    Explore Zippto's business performance using natural-language
+    questions. Get data-grounded answers, supporting evidence,
+    calculation logic and business interpretations.
+    """
+)
+
+st.caption(
+    "Answers use validated analytical datasets and are independent "
+    "of the dashboard sidebar filters."
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+
+    st.markdown("**Supported analysis**")
+
+    st.markdown(
+        """
+        - Demand and order volume
+        - Revenue and average order value
+        - City-level profitability
+        - Delivery performance
+        - Customer retention and refunds
+        - Data quality
+        """
+    )
+
+with col2:
+
+    st.markdown("**Advanced analysis**")
+
+    st.markdown(
+        """
+        - Break-even requirements
+        - Free delivery experiment
+        - Novelty effect
+        - Daytime spillover
+        - Four-week demand forecast
+        - Business recommendations
+        """
+    )
+
+
+selected_question = st.selectbox(
+    "Choose an example question",
+    ["Type your own question"] + SAMPLE_QUESTIONS,
+    key="ask_data_example"
+)
+
+
+if selected_question != "Type your own question":
+
+    question = selected_question
+
+    st.info(question)
+
+else:
+
+    question = st.text_input(
+        "Enter your business question",
+        placeholder="Which city has the worst night profitability?",
+        key="ask_data_custom_question"
+    )
+
+
+if st.button(
+    "Analyze Question",
+    type="primary",
+    key="ask_data_submit"
+):
+
+    with st.spinner("Analyzing verified business data..."):
+
+        result = ask_question(question)
+
+    st.session_state["ask_data_result"] = result
+
+    st.session_state["ask_data_question"] = question
+
+
+if "ask_data_result" in st.session_state:
+
+    result = st.session_state["ask_data_result"]
+
+    st.subheader("Analysis Result")
+
+    st.markdown(
+        f"**Question:** "
+        f"{st.session_state['ask_data_question']}"
+    )
+
+    if result["status"] == "success":
+
+        st.success("Analysis completed successfully.")
+
+        st.markdown("#### Answer")
+
+        st.markdown(result["answer"])
+
+        if result.get("interpretation"):
+
+            st.markdown("#### Business Interpretation")
+
+            st.info(result["interpretation"])
+
+        if result.get("table") is not None:
+
+            st.markdown("#### Supporting Evidence")
+
+            evidence = result["table"]
+
+            st.dataframe(
+                evidence,
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.download_button(
+                label="Download Supporting Evidence",
+                data=evidence.to_csv(index=False).encode("utf-8"),
+                file_name="ask_data_evidence.csv",
+                mime="text/csv",
+                key="ask_data_download"
+            )
+
+        with st.expander("Calculation Logic and Data Sources"):
+
+            st.markdown("**Calculation methodology**")
+
+            st.write(result.get("calculation"))
+
+            st.markdown("**Source datasets**")
+
+            st.code(result.get("source"), language="text")
+
+            st.markdown("**Detected question parameters**")
+
+            parsed = result.get("parsed_question", {})
+
+            st.json(
+                {
+                    "intent": parsed.get("intent"),
+                    "city": parsed.get("city"),
+                    "hour_band": parsed.get("hour_band"),
+                    "ranking": parsed.get("ranking")
+                }
+            )
+
+    elif result["status"] == "unsupported":
+
+        st.warning(result["answer"])
+
+        st.markdown(
+            "Try selecting one of the supported example questions."
+        )
+
+    else:
+
+        st.error(result["answer"])
+
+
+with st.expander("About the Ask the Data engine"):
+
+    st.markdown(
+        """
+        **Architecture**
+
+        This feature uses a deterministic, rule-based
+        natural-language question engine.
+
+        Questions are normalized and classified by intent,
+        city, hour band and ranking preference. The engine
+        retrieves validated analytical datasets and calculates
+        answers using predefined business metric definitions.
+
+        **Validation**
+
+        - 27 dataset loading checks
+        - 14 question interpretation examples
+        - 35 direct answer-generation tests
+        - 26 supported end-to-end routing tests
+        - 11 unsupported question tests
+
+        **Advantages**
+
+        - Reproducible numerical answers
+        - Traceable source datasets
+        - Transparent calculation logic
+        - No external LLM API dependency
+        - No additional API costs
+
+        **Limitations**
+
+        - Supports predefined analytical intents.
+        - Does not support unrestricted conversation.
+        - Arbitrary date ranges and multi-city comparisons
+          are not supported.
+        - Some questions return category-level summaries.
+        - Answers are based on the historical dataset,
+          not live operational data.
+        """
+    )
